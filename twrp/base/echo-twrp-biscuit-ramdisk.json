@@ -1,0 +1,28 @@
+{
+  "audit": "TWRP/AOSP/OmniROM userspace binaries from the pinned sources above, BCB helper from bcbtool, plus echo_toolbox device-tree init/fstab/LED scripts; no Amazon binaries or extracted OTA kernel in this ramdisk.",
+  "build": {
+    "bcbtool": "bengris32/bcbtool 98506d322351850dab688687f2a3a948e64f3495 (amzn_bcbtool, libamznbcb)",
+    "boot_config": "TW_EXCLUDE_PYTHON/NANO/BASH/TZDATA/TWRPAPP/SUPERSU, TW_NO_SCREEN_UI, TW_NO_LEGACY_PROPS, no F2FS tools (ext4 partitions)",
+    "command": "mka recoveryimage",
+    "date": "2026-12-21",
+    "device_tree": "twrp/device-tree-biscuit/ (own echo_toolbox configuration; no upstream twrp_device_amazon_echo-mt8163 files)",
+    "fixes": "2026-12-21: ring backend formats all 12 RGB triplets into the 72-hex-digit frame_store line expected by is31fl3236; status hook maps TWRP STATE OPERATION PROGRESS; idle shows a white background with every second LED pulsing dark blue (2.4 s cycle).",
+    "lunch": "omni_biscuit-eng",
+    "manifest": "minimal-manifest-twrp/platform_manifest_twrp_omni f3f57994a2aa2c92303df24bb01caff6850f7463 (twrp-9.0)",
+    "normalized_ramdisk_source_image_sha256": "4f6f76c64b44943640947e95776aa10eabdb90833b4a8e05868decabe7575cd9",
+    "recovery_fork": "amazon-oss/android_bootable_recovery 8493941882f70204a10c46f19bb30ebd13a6da89 (screenless TW_NO_SCREEN_UI + TW_STATUS_NOTIFY/TW_STATUS_HOOK)",
+    "source_kernel_note": "Kernel from the user's official 8888 OTA was used only for the local test recovery.img; it is NOT part of this tracked ramdisk.",
+    "source_kernel_sha256": "9f7473b7f3893acb397faec0edf5e6fb0cc8e54d38192fef841c703f0621df6f",
+    "uncompressed_sha256": "643717c3381d0d18d30f715a25ae0c8a98954deb83621c410a856e56cd82a5bd",
+    "uncompressed_size": 21006336
+  },
+  "device": "Echo Dot 2 (biscuit, MT8163, arm32)",
+  "file": "echo-twrp-biscuit-ramdisk.gz",
+  "format": "gzip/newc ramdisk",
+  "led_backend": "12-LED /sys/bus/i2c/devices/0-003f scripts shared with twrp/device-tree/recovery/root/sbin/ (GPL-3.0-or-later)",
+  "notice": "Tracked open-source ramdisk base for the Echo Dot 2 (biscuit). The OTA kernel and generated echo-twrp-biscuit.img stay local-only. See LICENSES/TWRP-SOURCES.md and docs/TWRP-BUILD.md.",
+  "sha256": "5135e6bbaae6d20f00cd1e03293f92082390da75c5a4fe4f336adf6018eda045",
+  "size": 10158594,
+  "target": "biscuit",
+  "twrp_version": "3.7.0_9-echo-toolbox"
+}

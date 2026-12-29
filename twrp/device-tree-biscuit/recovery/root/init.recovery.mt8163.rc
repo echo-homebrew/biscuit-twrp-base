@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Echo Toolbox MT8163 eMMC recovery init (independent implementation).
+
+import /init.recovery.led-service.rc
+
+on init
+    setprop sys.usb.ffs.aio_compat 1
+    write /sys/devices/platform/mt_usb/cmode 1
+    chmod 0755 /sbin/biscuit-symlinks.sh
+
+on fs
+    # Expose the MT8163 eMMC controller under the names TWRP and the toolbox use.
+    symlink /dev/block/platform/soc/11230000.mmc /dev/block/platform/bootdevice
+    wait /dev/block/platform/bootdevice/by-name/userdata
+    mkdir /dev/block/platform/mtk-msdc.0 0755 root root
+    symlink /dev/block/platform/soc/11230000.mmc/by-name /dev/block/by-name
+    symlink /dev/block/platform/soc/11230000.mmc/by-name /dev/block/platform/soc/by-name
+    symlink /dev/block/platform/soc/11230000.mmc /dev/block/platform/mtk-msdc.0/11230000.MSDC0
+    symlink /dev/block/platform/soc/11230000.mmc/by-name /dev/block/platform/mtk-msdc.0/by-name
+    exec u:r:recovery:s0 root root -- /sbin/sh /sbin/biscuit-symlinks.sh
+
+on property:twrp.preloader=rw
+    write /sys/block/mmcblk0boot0/force_ro 0
+
+on property:twrp.preloader=ro
+    write /sys/block/mmcblk0boot0/force_ro 1

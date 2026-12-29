@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Echo Toolbox Echo Dot 2 ring initialization (independent implementation).
+on init
+    # Disable the stock boot animation; led-anim.sh controls the ring afterwards.
+    write /sys/bus/i2c/devices/0-003f/boot_animation 0

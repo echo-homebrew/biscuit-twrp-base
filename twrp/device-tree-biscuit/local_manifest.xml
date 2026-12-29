@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local manifest for the Echo Dot 2 (biscuit) TWRP source build. -->
+<manifest>
+  <remote name="amazon-oss" fetch="https://github.com/amazon-oss/" />
+  <remove-project name="android_bootable_recovery" />
+  <project path="bootable/recovery" name="android_bootable_recovery" remote="amazon-oss"
+           revision="8493941882f70204a10c46f19bb30ebd13a6da89" upstream="android-9" />
+  <remote name="bengris32" fetch="https://github.com/bengris32/" />
+  <project path="external/bcbtool" name="bcbtool" remote="bengris32"
+           revision="98506d322351850dab688687f2a3a948e64f3495" upstream="master" />
+</manifest>
